@@ -192,22 +192,6 @@ h1,h2{font-family:var(--font-cormorant),serif;font-weight:600;line-height:1}
   .parallax-video{display:none}
 }
 
-/* ── Before / after slider ───────────── */
-.estate-before-after{padding:9vh 5vw;background:linear-gradient(180deg,#0b0c09,#12140d)}
-.estate-before-after-head{margin-bottom:36px}
-.estate-before-after-head h2{font-family:var(--font-cormorant),serif;font-size:clamp(32px,4.4vw,52px);line-height:1.1;margin-top:14px}
-.before-after{position:relative;width:100%;max-width:1000px;margin:0 auto;aspect-ratio:16/10;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:none;outline:none}
-.before-after:focus-visible{box-shadow:0 0 0 2px #8fe25f}
-.before-after-frame{position:absolute;inset:0}
-.before-after-frame img{object-fit:cover;-webkit-user-drag:none;user-drag:none}
-.before-after-clipped{z-index:1}
-.before-after-tag{position:absolute;top:16px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;background:rgba(11,12,9,.75);color:#eef0e6;z-index:2}
-.before-after-tag-after{right:16px}
-.before-after-tag-before{left:16px}
-.before-after-handle{position:absolute;top:0;bottom:0;z-index:3;width:0;transform:translateX(-50%);pointer-events:none}
-.before-after-handle::before{content:'';position:absolute;inset:0 auto 0 0;width:2px;background:#eef0e6;left:0}
-.before-after-handle-grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#8fe25f;color:#0b0c09;display:flex;align-items:center;justify-content:center;font-size:15px}
-
 /* ── Concept switcher pill ───────────── */
 .concept-pill{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:6px;padding:8px;background:rgba(16,18,13,.9);border:1px solid rgba(255,255,255,.16);border-radius:999px;backdrop-filter:blur(12px)}
 .concept-pill-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(238,240,230,.45);padding:0 8px}
