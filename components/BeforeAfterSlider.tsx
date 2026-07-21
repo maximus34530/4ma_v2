@@ -36,7 +36,7 @@ export default function BeforeAfterSlider({
       aria-valuemin={0}
       aria-valuemax={100}
       onPointerDown={(e) => {
-        (e.target as HTMLElement).setPointerCapture(e.pointerId);
+        e.currentTarget.setPointerCapture(e.pointerId);
         updateFromClientX(e.clientX);
       }}
       onPointerMove={(e) => {
@@ -49,11 +49,11 @@ export default function BeforeAfterSlider({
       }}
     >
       <div className="before-after-frame">
-        <Image src={after} alt={afterAlt} fill sizes="(max-width: 1024px) 100vw, 60vw" style={{ objectFit: "cover" }} />
+        <Image src={after} alt={afterAlt} fill draggable={false} sizes="(max-width: 1024px) 100vw, 60vw" style={{ objectFit: "cover" }} />
         <div className="before-after-tag before-after-tag-after">After</div>
       </div>
       <div className="before-after-frame before-after-clipped" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-        <Image src={before} alt={beforeAlt} fill sizes="(max-width: 1024px) 100vw, 60vw" style={{ objectFit: "cover" }} />
+        <Image src={before} alt={beforeAlt} fill draggable={false} sizes="(max-width: 1024px) 100vw, 60vw" style={{ objectFit: "cover" }} />
         <div className="before-after-tag before-after-tag-before">Before</div>
       </div>
       <div className="before-after-handle" style={{ left: `${pos}%` }}>

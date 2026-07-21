@@ -14,7 +14,7 @@ export default function EstateFinalCta({
         <>
           <ParallaxVideo
             className="estate-final-cta-img"
-            src="/assets/estate-loop.mp4"
+            srcBase="/assets/estate-loop"
             poster={estateHero}
             posterAlt="4MA Construction custom estate at night"
             strength={30}

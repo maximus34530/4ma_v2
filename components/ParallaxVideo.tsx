@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Image, { type StaticImageData } from "next/image";
 
 export default function ParallaxVideo({
-  src,
+  srcBase,
   poster,
   posterAlt,
   className,
@@ -13,7 +13,8 @@ export default function ParallaxVideo({
   scale = 1.15,
   offset = ["start end", "end start"],
 }: {
-  src: string;
+  /** Path without extension — resolves to `${srcBase}.webm` and `${srcBase}.mp4` */
+  srcBase: string;
   poster: StaticImageData;
   posterAlt: string;
   className?: string;
@@ -39,7 +40,6 @@ export default function ParallaxVideo({
         />
         <video
           className="parallax-video"
-          src={src}
           autoPlay
           muted
           loop
@@ -47,7 +47,10 @@ export default function ParallaxVideo({
           onError={(e) => {
             (e.currentTarget as HTMLVideoElement).style.display = "none";
           }}
-        />
+        >
+          <source src={`${srcBase}.webm`} type="video/webm" />
+          <source src={`${srcBase}.mp4`} type="video/mp4" />
+        </video>
       </motion.div>
     </div>
   );

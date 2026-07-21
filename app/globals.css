@@ -199,7 +199,7 @@ h1,h2{font-family:var(--font-cormorant),serif;font-weight:600;line-height:1}
 .before-after{position:relative;width:100%;max-width:1000px;margin:0 auto;aspect-ratio:16/10;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:none;outline:none}
 .before-after:focus-visible{box-shadow:0 0 0 2px #8fe25f}
 .before-after-frame{position:absolute;inset:0}
-.before-after-frame img{object-fit:cover}
+.before-after-frame img{object-fit:cover;-webkit-user-drag:none;user-drag:none}
 .before-after-clipped{z-index:1}
 .before-after-tag{position:absolute;top:16px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;background:rgba(11,12,9,.75);color:#eef0e6;z-index:2}
 .before-after-tag-after{right:16px}

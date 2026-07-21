@@ -22,7 +22,7 @@ export default function EstateHero({
         <>
           <ParallaxVideo
             className="estate-hero-img"
-            src="/assets/estate-loop.mp4"
+            srcBase="/assets/estate-loop"
             poster={estateHero}
             posterAlt="Luxury custom estate at dusk built by 4MA Construction"
             strength={60}
