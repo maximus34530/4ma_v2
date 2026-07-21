@@ -9,7 +9,7 @@ type ConceptId = "a-estate" | "a-cinematic" | "e-cinematic";
 
 const CONCEPTS: { id: ConceptId; label: string; disabled?: boolean }[] = [
   { id: "a-estate", label: "A · Estate" },
-  { id: "a-cinematic", label: "A✦ Cinematic", disabled: true },
+  { id: "a-cinematic", label: "A✦ Cinematic" },
   { id: "e-cinematic", label: "★E · Cinematic" },
 ];
 
@@ -19,6 +19,7 @@ export default function ConceptSwitcher() {
   return (
     <>
       {concept === "a-estate" && <EstateConcept />}
+      {concept === "a-cinematic" && <EstateConcept cinematic />}
       {concept === "e-cinematic" && <CinematicConcept />}
 
       <div className="concept-pill" role="tablist" aria-label="Design concept">

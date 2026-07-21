@@ -133,6 +133,11 @@ h1,h2{font-family:var(--font-cormorant),serif;font-weight:600;line-height:1}
 .estate-nav-cta{padding:11px 22px;border:1px solid #8fe25f;color:#b6ef8a;font-weight:600;letter-spacing:.04em}
 
 .estate-hero{position:relative;min-height:88vh;display:grid;grid-template-columns:1.1fr 420px;gap:48px;align-items:center;padding:4vh 5vw 8vh;background:radial-gradient(120% 100% at 15% 0%,#1a2414 0%,#0b0c09 55%,#0b0c09 100%)}
+.estate-hero-cinematic{background:#0b0c09;overflow:hidden}
+.estate-hero-img{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;z-index:0}
+.estate-hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(11,12,9,.82) 0%,rgba(11,12,9,.5) 45%,rgba(11,12,9,.25) 75%),linear-gradient(0deg,rgba(11,12,9,.55) 0%,transparent 35%)}
+.estate-hero-cinematic .estate-hero-copy,.estate-hero-cinematic .estate-form-panel{position:relative;z-index:2}
+.estate-hero-cinematic .estate-form-panel{background:rgba(10,12,8,.6);backdrop-filter:blur(14px)}
 .estate-hero h1{font-family:var(--font-cormorant),serif;font-weight:600;line-height:.98;font-size:clamp(40px,5.6vw,80px);letter-spacing:-.01em;margin-bottom:22px}
 .estate-hero h1 em{font-style:italic;color:#b6ef8a}
 .estate-hero-lede{font-size:18px;line-height:1.6;max-width:32em;color:rgba(238,240,230,.75);margin-bottom:28px}
@@ -176,6 +181,32 @@ h1,h2{font-family:var(--font-cormorant),serif;font-weight:600;line-height:1}
 
 .estate-final-cta-inner{max-width:32em;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px}
 .estate-final-cta-inner h2{font-family:var(--font-cormorant),serif;font-size:clamp(32px,4.4vw,52px);line-height:1.15}
+.estate-final-cta-cinematic{position:relative;overflow:hidden;min-height:60vh;display:flex;align-items:center}
+.estate-final-cta-img{position:absolute;inset:0;overflow:hidden;z-index:0}
+.estate-final-cta-shade{position:absolute;inset:0;z-index:1;background:radial-gradient(70% 90% at 50% 55%,rgba(11,12,9,.35) 0%,rgba(11,12,9,.85) 100%)}
+.estate-final-cta-cinematic .estate-final-cta-inner{position:relative;z-index:2}
+
+/* ── Parallax video ──────────────────── */
+.parallax-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){
+  .parallax-video{display:none}
+}
+
+/* ── Before / after slider ───────────── */
+.estate-before-after{padding:9vh 5vw;background:linear-gradient(180deg,#0b0c09,#12140d)}
+.estate-before-after-head{margin-bottom:36px}
+.estate-before-after-head h2{font-family:var(--font-cormorant),serif;font-size:clamp(32px,4.4vw,52px);line-height:1.1;margin-top:14px}
+.before-after{position:relative;width:100%;max-width:1000px;margin:0 auto;aspect-ratio:16/10;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:none;outline:none}
+.before-after:focus-visible{box-shadow:0 0 0 2px #8fe25f}
+.before-after-frame{position:absolute;inset:0}
+.before-after-frame img{object-fit:cover}
+.before-after-clipped{z-index:1}
+.before-after-tag{position:absolute;top:16px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;background:rgba(11,12,9,.75);color:#eef0e6;z-index:2}
+.before-after-tag-after{right:16px}
+.before-after-tag-before{left:16px}
+.before-after-handle{position:absolute;top:0;bottom:0;z-index:3;width:0;transform:translateX(-50%);pointer-events:none}
+.before-after-handle::before{content:'';position:absolute;inset:0 auto 0 0;width:2px;background:#eef0e6;left:0}
+.before-after-handle-grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#8fe25f;color:#0b0c09;display:flex;align-items:center;justify-content:center;font-size:15px}
 
 /* ── Concept switcher pill ───────────── */
 .concept-pill{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:6px;padding:8px;background:rgba(16,18,13,.9);border:1px solid rgba(255,255,255,.16);border-radius:999px;backdrop-filter:blur(12px)}

@@ -1,4 +1,7 @@
+import clsx from "clsx";
 import EstateContactForm from "./EstateContactForm";
+import ParallaxVideo from "@/components/ParallaxVideo";
+import estateHero from "@/public/assets/estate-hero.jpg";
 
 const STATS = [
   { value: "12+", label: "Years building" },
@@ -6,13 +9,33 @@ const STATS = [
   { value: "100%", label: "Design + build in-house" },
 ];
 
-export default function EstateHero() {
+export default function EstateHero({
+  kicker = "McAllen · Edinburg · Rio Grande Valley",
+  cinematic = false,
+}: {
+  kicker?: string;
+  cinematic?: boolean;
+}) {
   return (
-    <section className="estate-hero" id="estate-top">
+    <section className={clsx("estate-hero", cinematic && "estate-hero-cinematic")} id="estate-top">
+      {cinematic && (
+        <>
+          <ParallaxVideo
+            className="estate-hero-img"
+            src="/assets/estate-loop.mp4"
+            poster={estateHero}
+            posterAlt="Luxury custom estate at dusk built by 4MA Construction"
+            strength={60}
+            scale={1.16}
+            offset={["start start", "end start"]}
+          />
+          <div className="estate-hero-shade" />
+        </>
+      )}
       <div className="estate-hero-copy">
         <div className="kicker">
           <span className="kicker-line" />
-          McAllen · Edinburg · Rio Grande Valley
+          {kicker}
         </div>
         <h1>
           From blueprint
