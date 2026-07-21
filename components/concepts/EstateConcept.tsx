@@ -8,11 +8,18 @@ import SelectedWork from "./estate/SelectedWork";
 import EstateFinalCta from "./estate/EstateFinalCta";
 import EstateFooter from "./estate/EstateFooter";
 
-export default function EstateConcept() {
+export default function EstateConcept({
+  cinematic = false,
+}: {
+  cinematic?: boolean;
+}) {
   return (
     <>
       <EstateNav />
-      <EstateHero />
+      <EstateHero
+        cinematic={cinematic}
+        kicker={cinematic ? "Custom estates · Rio Grande Valley" : undefined}
+      />
       <Trust />
       <WhatWeBuild />
       <InstantEstimate />
