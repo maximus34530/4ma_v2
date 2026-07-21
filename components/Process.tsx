@@ -23,15 +23,21 @@ const STEPS = [
   },
 ];
 
-export default function Process() {
+export default function Process({
+  id = "e-process",
+  heading = "From concept to ribbon-cutting",
+}: {
+  id?: string;
+  heading?: string;
+}) {
   return (
-    <section className="process" id="e-process">
+    <section className="process" id={id}>
       <Reveal className="process-head">
         <div className="kicker centered">
           <span className="kicker-line" />
           How it works
         </div>
-        <h2>From concept to ribbon-cutting</h2>
+        <h2>{heading}</h2>
       </Reveal>
       <div className="process-grid">
         {STEPS.map((s) => (
