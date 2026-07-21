@@ -28,7 +28,8 @@ h1,h2{font-family:var(--font-cormorant),serif;font-weight:600;line-height:1}
 }
 
 /* ── Nav ─────────────────────────────── */
-.nav{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:24px 5vw}
+.nav{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:24px 5vw;background:transparent;border-bottom:1px solid transparent;transition:background .4s ease,border-color .4s ease,backdrop-filter .4s ease}
+.nav.is-scrolled{background:rgba(11,12,9,.78);backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.08)}
 .brand{display:flex;align-items:center;gap:12px}
 .brand-mark{width:32px;height:32px;transform:rotate(45deg);background:linear-gradient(135deg,#c9ccc2,#6f726a);position:relative;display:block;flex:none}
 .brand-gem{position:absolute;left:50%;top:-3px;width:11px;height:11px;transform:translateX(-50%);background:#8fe25f}
@@ -38,7 +39,7 @@ h1,h2{font-family:var(--font-cormorant),serif;font-weight:600;line-height:1}
 
 /* ── Hero ────────────────────────────── */
 .hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:end;padding:0 5vw 8vh}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,9,.55) 0%,rgba(11,12,9,.15) 35%,rgba(11,12,9,.85) 100%)}
 .hero-copy{position:relative;z-index:2;padding-bottom:20px}
 .kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#b6ef8a;margin-bottom:22px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
