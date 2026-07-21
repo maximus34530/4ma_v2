@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Reveal from "./Reveal";
 import Estimator from "./Estimator";
-import heroImg from "@/public/assets/estate-hero.png";
+import heroImg from "@/public/assets/estate-hero.jpg";
 
 export default function Hero() {
   return (

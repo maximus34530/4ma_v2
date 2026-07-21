@@ -1,10 +1,10 @@
 import Image from "next/image";
 import clsx from "clsx";
 import Reveal from "./Reveal";
-import estateHero from "@/public/assets/estate-hero.png";
-import customHome from "@/public/assets/custom-home.png";
-import commercial from "@/public/assets/commercial.png";
-import framing from "@/public/assets/framing.png";
+import estateHero from "@/public/assets/estate-hero.jpg";
+import customHome from "@/public/assets/custom-home.jpg";
+import commercial from "@/public/assets/commercial.jpg";
+import framing from "@/public/assets/framing.jpg";
 
 const PROJECTS = [
   {
