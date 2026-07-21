@@ -1,0 +1,104 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import clsx from "clsx";
+
+type ProjectType = "new_home" | "remodel" | "addition" | "commercial";
+type FinishLevel = "standard" | "premium" | "luxury";
+
+const BASE: Record<ProjectType, number> = {
+  new_home: 150,
+  remodel: 95,
+  addition: 135,
+  commercial: 120,
+};
+
+const MULT: Record<FinishLevel, number> = {
+  standard: 1,
+  premium: 1.4,
+  luxury: 1.9,
+};
+
+const FINISHES: { key: FinishLevel; label: string }[] = [
+  { key: "standard", label: "Standard" },
+  { key: "premium", label: "Premium" },
+  { key: "luxury", label: "Luxury" },
+];
+
+function money(n: number) {
+  return "$" + (Math.round(n / 1000) * 1000).toLocaleString("en-US");
+}
+
+export default function Estimator() {
+  const [type, setType] = useState<ProjectType>("new_home");
+  const [sqft, setSqft] = useState(2500);
+  const [finish, setFinish] = useState<FinishLevel>("standard");
+
+  const range = useMemo(() => {
+    const per = BASE[type] * MULT[finish];
+    const sq = Math.max(200, sqft);
+    return `${money(per * sq * 0.9)} – ${money(per * sq * 1.18)}`;
+  }, [type, sqft, finish]);
+
+  return (
+    <div className="estimator" id="e-est">
+      <div className="est-kicker">Instant estimate</div>
+      <div className="est-title">Price your build</div>
+
+      <label className="est-label" htmlFor="est-type">
+        Project type
+      </label>
+      <select
+        className="est-select"
+        id="est-type"
+        value={type}
+        onChange={(e) => setType(e.target.value as ProjectType)}
+      >
+        <option value="new_home">New custom home</option>
+        <option value="remodel">Remodel</option>
+        <option value="addition">Addition</option>
+        <option value="commercial">Commercial build</option>
+      </select>
+
+      <div className="est-row">
+        <span className="est-label">Square footage</span>
+        <span className="est-sqft">{sqft.toLocaleString("en-US")} sq ft</span>
+      </div>
+      <input
+        className="est-range"
+        type="range"
+        min={400}
+        max={8000}
+        step={100}
+        value={sqft}
+        aria-label="Square footage"
+        onChange={(e) => setSqft(Number(e.target.value))}
+      />
+
+      <div className="est-label">Finish level</div>
+      <div className="est-finishes" role="group" aria-label="Finish level">
+        {FINISHES.map((f) => (
+          <button
+            key={f.key}
+            type="button"
+            className={clsx("fin-btn", finish === f.key && "is-active")}
+            onClick={() => setFinish(f.key)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="est-result">
+        <div className="est-result-label">Estimated range*</div>
+        <div className="est-result-value">{range}</div>
+        <div className="est-result-note">
+          *Placeholder range. Real quote after we talk.
+        </div>
+      </div>
+      <a className="btn-solid est-lock" href="#inq-E">
+        Lock in this estimate →
+      </a>
+    </div>
+  );
+}
