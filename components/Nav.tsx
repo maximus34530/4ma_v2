@@ -1,6 +1,19 @@
+"use client";
+
+import { useState } from "react";
+import clsx from "clsx";
+import { useMotionValueEvent, useScroll } from "framer-motion";
+
 export default function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 40);
+  });
+
   return (
-    <nav className="nav">
+    <nav className={clsx("nav", scrolled && "is-scrolled")}>
       <a className="brand" href="#top">
         <span className="brand-mark">
           <span className="brand-gem" />

@@ -1,6 +1,6 @@
-import Image from "next/image";
 import clsx from "clsx";
 import Reveal from "./Reveal";
+import ParallaxImage from "./ParallaxImage";
 import estateHero from "@/public/assets/estate-hero.jpg";
 import customHome from "@/public/assets/custom-home.jpg";
 import commercial from "@/public/assets/commercial.jpg";
@@ -58,15 +58,19 @@ export default function Work() {
         </p>
       </Reveal>
       <div className="work-grid">
-        {PROJECTS.map((p) => (
-          <Reveal key={p.title} className={clsx("work-card", p.span)}>
-            <figure style={{ position: "absolute", inset: 0 }}>
-              <Image src={p.img} alt={p.alt} fill sizes="(max-width: 1024px) 50vw, 33vw" style={{ objectFit: "cover" }} />
-              <figcaption>
-                <div className="work-title">{p.title}</div>
-                <div className="work-meta">{p.meta}</div>
-              </figcaption>
-            </figure>
+        {PROJECTS.map((p, i) => (
+          <Reveal key={p.title} className={clsx("work-card", p.span)} delay={i * 0.06}>
+            <ParallaxImage
+              src={p.img}
+              alt={p.alt}
+              sizes="(max-width: 1024px) 50vw, 33vw"
+              strength={22}
+              scale={1.12}
+            />
+            <figcaption>
+              <div className="work-title">{p.title}</div>
+              <div className="work-meta">{p.meta}</div>
+            </figcaption>
           </Reveal>
         ))}
       </div>

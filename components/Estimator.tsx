@@ -2,43 +2,14 @@
 
 import { useMemo, useState } from "react";
 import clsx from "clsx";
-
-type ProjectType = "new_home" | "remodel" | "addition" | "commercial";
-type FinishLevel = "standard" | "premium" | "luxury";
-
-const BASE: Record<ProjectType, number> = {
-  new_home: 150,
-  remodel: 95,
-  addition: 135,
-  commercial: 120,
-};
-
-const MULT: Record<FinishLevel, number> = {
-  standard: 1,
-  premium: 1.4,
-  luxury: 1.9,
-};
-
-const FINISHES: { key: FinishLevel; label: string }[] = [
-  { key: "standard", label: "Standard" },
-  { key: "premium", label: "Premium" },
-  { key: "luxury", label: "Luxury" },
-];
-
-function money(n: number) {
-  return "$" + (Math.round(n / 1000) * 1000).toLocaleString("en-US");
-}
+import { FINISHES, estimateRange, type FinishLevel, type ProjectType } from "@/lib/estimator";
 
 export default function Estimator() {
   const [type, setType] = useState<ProjectType>("new_home");
   const [sqft, setSqft] = useState(2500);
   const [finish, setFinish] = useState<FinishLevel>("standard");
 
-  const range = useMemo(() => {
-    const per = BASE[type] * MULT[finish];
-    const sq = Math.max(200, sqft);
-    return `${money(per * sq * 0.9)} – ${money(per * sq * 1.18)}`;
-  }, [type, sqft, finish]);
+  const range = useMemo(() => estimateRange(type, sqft, finish), [type, sqft, finish]);
 
   return (
     <div className="estimator" id="e-est">
