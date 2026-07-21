@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import EstateContactForm from "./EstateContactForm";
-import ParallaxImage from "@/components/ParallaxImage";
+import ParallaxVideo from "@/components/ParallaxVideo";
 import estateHero from "@/public/assets/estate-hero.jpg";
 
 const STATS = [
@@ -20,13 +20,11 @@ export default function EstateHero({
     <section className={clsx("estate-hero", cinematic && "estate-hero-cinematic")} id="estate-top">
       {cinematic && (
         <>
-          <ParallaxImage
+          <ParallaxVideo
             className="estate-hero-img"
-            src={estateHero}
-            alt="Luxury custom estate at dusk built by 4MA Construction"
-            sizes="100vw"
-            priority
-            placeholder="blur"
+            src="/assets/estate-loop.mp4"
+            poster={estateHero}
+            posterAlt="Luxury custom estate at dusk built by 4MA Construction"
             strength={60}
             scale={1.16}
             offset={["start start", "end start"]}
