@@ -1,9 +1,11 @@
+@import "tailwindcss";
+
 /* 4MA Construction — Concept E · Cinematic */
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:'Archivo',sans-serif;
+  font-family:var(--font-archivo),sans-serif;
   background:#0b0c09;
   color:#eef0e6;
   overflow-x:hidden;
@@ -16,7 +18,7 @@ input,select,button{font-family:inherit}
 input:focus,select:focus{outline:none}
 ::selection{background:#2f6b34;color:#fff}
 
-h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1}
+h1,h2{font-family:var(--font-cormorant),serif;font-weight:600;line-height:1}
 
 [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 [data-reveal].is-visible{opacity:1;transform:none}
@@ -30,7 +32,7 @@ h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1}
 .brand{display:flex;align-items:center;gap:12px}
 .brand-mark{width:32px;height:32px;transform:rotate(45deg);background:linear-gradient(135deg,#c9ccc2,#6f726a);position:relative;display:block;flex:none}
 .brand-gem{position:absolute;left:50%;top:-3px;width:11px;height:11px;transform:translateX(-50%);background:#8fe25f}
-.brand-name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.brand-name{font-family:var(--font-cormorant),serif;font-size:24px;font-weight:600;letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .nav-links{display:flex;align-items:center;gap:30px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:rgba(238,240,230,.85);text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .nav-cta{padding:11px 22px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)}
 
@@ -51,7 +53,7 @@ h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1}
 /* ── Estimator ───────────────────────── */
 .estimator{position:relative;z-index:2;background:rgba(16,18,13,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .est-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#b6ef8a;margin-bottom:6px}
-.est-title{font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:20px}
+.est-title{font-family:var(--font-cormorant),serif;font-size:24px;margin-bottom:20px}
 .est-label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(238,240,230,.55);margin-bottom:8px}
 .est-select{width:100%;padding:13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#eef0e6;font-size:15px;margin-bottom:18px}
 .est-select option{background:#14160f}
@@ -63,14 +65,14 @@ h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1}
 .fin-btn.is-active{background:#8fe25f;color:#0b0c09;border-color:#8fe25f}
 .est-result{padding:20px;background:rgba(143,226,95,.1);border:1px solid rgba(143,226,95,.35);text-align:center}
 .est-result-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,240,230,.55);margin-bottom:6px}
-.est-result-value{font-family:'Cormorant Garamond',serif;font-size:34px;color:#fff}
+.est-result-value{font-family:var(--font-cormorant),serif;font-size:34px;color:#fff}
 .est-result-note{font-size:10px;color:rgba(238,240,230,.4);margin-top:6px}
 .est-lock{display:block;text-align:center;margin-top:14px;padding:14px;font-size:13px;letter-spacing:.04em}
 
 /* ── Trust ───────────────────────────── */
 .trust{padding:44px 5vw;border-bottom:1px solid rgba(255,255,255,.08)}
 .trust-label{text-align:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,240,230,.4);margin-bottom:28px}
-.trust-names{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 46px;font-family:'Cormorant Garamond',serif;font-size:22px;color:rgba(238,240,230,.72)}
+.trust-names{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 46px;font-family:var(--font-cormorant),serif;font-size:22px;color:rgba(238,240,230,.72)}
 
 /* ── Work ────────────────────────────── */
 .work{padding:9vh 5vw}
@@ -86,7 +88,7 @@ h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1}
 .work-card.span-tall{grid-row:span 2}
 .work-card.span-tall figcaption{padding:24px}
 .work-card.span-wide{grid-column:span 2}
-.work-title{font-family:'Cormorant Garamond',serif;font-size:19px}
+.work-title{font-family:var(--font-cormorant),serif;font-size:19px}
 .span-tall .work-title{font-size:26px}
 .work-meta{font-size:11px;color:rgba(238,240,230,.6)}
 .span-tall .work-meta{font-size:13px;color:rgba(238,240,230,.7);letter-spacing:.06em;text-transform:uppercase}
@@ -97,7 +99,7 @@ h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1}
 .process-head h2{font-size:clamp(36px,5vw,64px)}
 .process-head .kicker{margin-bottom:14px}
 .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;max-width:1150px;margin:0 auto}
-.step-num{font-family:'Cormorant Garamond',serif;font-size:48px;color:rgba(182,239,138,.35)}
+.step-num{font-family:var(--font-cormorant),serif;font-size:48px;color:rgba(182,239,138,.35)}
 .step-title{font-size:20px;margin:10px 0;font-weight:600}
 .step p{font-size:14px;color:rgba(238,240,230,.55);line-height:1.6}
 
@@ -105,7 +107,7 @@ h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1}
 .quote{padding:10vh 5vw;text-align:center}
 .quote-inner{max-width:40em;margin:0 auto}
 .stars{color:#e0b84a;font-size:20px;margin-bottom:20px}
-.quote-text{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.4vw,42px);font-style:italic;line-height:1.3;color:#fff;margin-bottom:24px}
+.quote-text{font-family:var(--font-cormorant),serif;font-size:clamp(26px,3.4vw,42px);font-style:italic;line-height:1.3;color:#fff;margin-bottom:24px}
 .quote-attrib{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:rgba(238,240,230,.6)}
 
 /* ── Contact ─────────────────────────── */
@@ -118,6 +120,8 @@ h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1}
 .contact-form input::placeholder{color:rgba(238,240,230,.5)}
 .contact-form select option{background:#14160f}
 .contact-form .btn-solid{padding:15px;font-size:13px;letter-spacing:.05em}
+.contact-form .btn-solid:disabled{opacity:.6;cursor:default}
+.contact-form-note{font-size:12px;color:rgba(238,240,230,.5);margin-top:4px}
 
 /* ── Footer ──────────────────────────── */
 .footer{padding:4vh 5vw;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;color:rgba(238,240,230,.5)}
